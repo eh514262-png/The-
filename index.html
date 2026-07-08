@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صفحة تذكارية</title>
+
+  <style>
+    body{
+      margin:0;
+      padding:20px;
+      background:#f5f5f5;
+      font-family:Tahoma,sans-serif;
+      text-align:center;
+      font-size:19px;
+      line-height:1.9;
+    }
+
+    .photo{
+      width:100%;
+      max-width:500px;
+      display:block;
+      margin:0 auto 20px;
+      border-radius:16px;
+      box-shadow:0 4px 12px rgba(0,0,0,.15);
+      object-fit:cover;
+    }
+
+    .dove{
+      font-size:90px;
+      cursor:pointer;
+      user-select:none;
+    }
+
+    #message{
+      display:none;
+      max-width:700px;
+      margin:20px auto 0;
+      background:#fff;
+      padding:20px;
+      border-radius:15px;
+      white-space:pre-wrap;
+      text-align:right;
+    }
+
+    .cursor{
+      animation:blink .8s infinite;
+    }
+
+    @keyframes blink{
+      50%{opacity:0;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ضع رابط الصورة هنا -->
+  <img class="photo" src="YOUR_IMAGE_URL" alt="الصورة">
+
+  <div class="dove" onclick="showText()">🕊️</div>
+
+  <div id="message"></div>
+
+  <script>
+    const text = `ندعوكم أولًا إلى قراءة الفاتحة والدعاء بالرحمة والمغفرة لروح الأستاذ السيد طه، سائلين الله أن يتغمده بواسع رحمته وأن يجعل علمه وعمله الصالح في ميزان حسناته.
+
+ونحيط حضراتكم علمًا بأن الأستاذ زايد العشيري قد أطلق كورسًا مجانيًا إهداءً لروح الأستاذ السيد طه، رغبةً في استمرار أثر العلم والخير.
+
+نسأل الله أن يبارك في هذا العمل، وأن ينفع به جميع الطلاب، وأن يجزي القائمين عليه خير الجزاء.`;
+
+    let started = false;
+
+    function showText() {
+      if (started) return;
+      started = true;
+
+      const box = document.getElementById("message");
+      box.style.display = "block";
+
+      let i = 0;
+      const timer = setInterval(() => {
+        box.innerHTML = text.slice(0, i) + '<span class="cursor">|</span>';
+        i++;
+        if (i > text.length) {
+          clearInterval(timer);
+          box.textContent = text;
+        }
+      }, 35);
+    }
+  </script>
+
+</body>
+</html>
